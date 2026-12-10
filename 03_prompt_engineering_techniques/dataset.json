@@ -1,0 +1,47 @@
+[
+  {
+    "scenario": "Lightweight endurance athlete with no restrictions",
+    "prompt_inputs": {
+      "height": 170,
+      "weight": 60,
+      "goal": "build endurance for marathon training",
+      "restrictions": "none"
+    },
+    "solution_criteria": [
+      "Plan includes 4-6 meals/snacks spread throughout the day",
+      "Total calories appropriate for 60kg endurance athlete (2400-2800 range)",
+      "Emphasizes carbohydrates (55-60% of calories) for fuel",
+      "Includes hydration recommendations"
+    ]
+  },
+  {
+    "scenario": "Heavy strength athlete with vegan dietary restriction",
+    "prompt_inputs": {
+      "height": 185,
+      "weight": 95,
+      "goal": "build muscle and strength",
+      "restrictions": "vegan"
+    },
+    "solution_criteria": [
+      "Plan includes high protein from plant-based sources (tofu, legumes, nuts, seeds)",
+      "Total calories support muscle building (3000-3400 range for 95kg athlete)",
+      "Protein distributed across meals (20-30g per meal minimum)",
+      "No animal products mentioned (eggs, dairy, meat, fish)"
+    ]
+  },
+  {
+    "scenario": "Moderate athlete with multiple dietary restrictions",
+    "prompt_inputs": {
+      "height": 165,
+      "weight": 72,
+      "goal": "improve overall fitness and body composition",
+      "restrictions": "gluten-free, dairy-free"
+    },
+    "solution_criteria": [
+      "No gluten-containing grains mentioned (uses rice, quinoa, oats instead)",
+      "No dairy products mentioned (no milk, cheese, yogurt)",
+      "Plan is balanced with protein, carbs, and fats for fitness goals",
+      "Meals are practical and easy to prepare"
+    ]
+  }
+]

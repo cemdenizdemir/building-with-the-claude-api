@@ -8,6 +8,7 @@ My code for the [Building with the Claude API](https://academy.claude.com/course
 claude_chat/                      shared course helpers: add_user_message, add_assistant_message, chat
 01_accessing_claude_with_the_api/ one folder per course section, numbered in course order
 02_prompt_evaluation/
+03_prompt_engineering_techniques/
 ```
 
 Lessons stay simple and close to the course code. Helpers used by more than one lesson go in

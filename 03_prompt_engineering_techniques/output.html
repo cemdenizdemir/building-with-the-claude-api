@@ -1,0 +1,158 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Prompt Evaluation Report</title>
+<style>
+  body { font-family: sans-serif; margin: 24px; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { border: 1px solid #ccc; padding: 8px; vertical-align: top; }
+  th { background: #f3f3f3; }
+  pre { white-space: pre-wrap; margin: 0; max-height: 400px; overflow: auto; }
+  .score { font-weight: bold; text-align: center; }
+</style></head>
+<body>
+<h1>Prompt Evaluation Report</h1>
+<p>Average score: <b>4.0 / 10</b> (3 cases)</p>
+<table>
+<tr><th>Scenario</th><th>Inputs</th><th>Output</th><th>Score</th><th>Reasoning</th></tr>
+
+<tr>
+  <td>Lightweight endurance athlete with no restrictions</td>
+  <td><pre>{
+  &quot;height&quot;: 170,
+  &quot;weight&quot;: 60,
+  &quot;goal&quot;: &quot;build endurance for marathon training&quot;,
+  &quot;restrictions&quot;: &quot;none&quot;
+}</pre></td>
+  <td><pre># Marathon Training Nutrition Plan
+
+## Daily Calorie Needs
+At your stats (BMI ~20.8, healthy weight), you&#x27;ll need **2,400-2,800 calories/day** depending on training intensity.
+
+## Macronutrient Targets
+- **Carbs: 55-60%** (330-420g) — fuel for endurance
+- **Protein: 15-20%** (90-120g) — recovery &amp; muscle maintenance
+- **Fat: 20-25%** (55-75g) — hormonal health &amp; satiety
+
+## Key Foods by Category
+
+**Complex Carbs** (your foundation)
+- Oats, brown rice, whole wheat bread, pasta
+- Sweet potatoes, beans, lentils
+
+**Lean Proteins**
+- Chicken, turkey, fish (especially omega-3 rich: salmon)
+- Eggs, Greek yogurt, cottage cheese
+- Legumes
+
+**Healthy Fats**
+- Olive oil, avocado, nuts, seeds
+- Fatty fish
+
+**Fruits &amp; Vegetables**
+- Bananas (potassium), berries, oranges
+- Leafy greens, broccoli
+
+## Timing Tips
+- **Before runs** (2-3 hrs): carbs + protein
+- **During long runs** (90+ min): sports drink or gels
+- **Post-run** (30-60 min): carbs + protein for recovery
+
+## Hydration
+- 2-3L water daily + electrolytes on long runs
+
+Would you like specific meal ideas or guidance on periodizing nutrition around training phases?</pre></td>
+  <td class="score">4</td>
+  <td>While the output demonstrates strong nutritional knowledge and meets 3 of 4 solution criteria (appropriate calorie range, correct macronutrient emphasis, hydration recommendations), it fails the mandatory requirement to include &#x27;Meals with exact foods, portions, and timing.&#x27; The plan provides frameworks and categories but delivers generic guidance rather than a concrete daily meal plan. This is a template or framework rather than an actionable plan. The closing question suggests the user needs to request the essential information rather than receiving it unprompted.</td>
+</tr>
+<tr>
+  <td>Heavy strength athlete with vegan dietary restriction</td>
+  <td><pre>{
+  &quot;height&quot;: 185,
+  &quot;weight&quot;: 95,
+  &quot;goal&quot;: &quot;build muscle and strength&quot;,
+  &quot;restrictions&quot;: &quot;vegan&quot;
+}</pre></td>
+  <td><pre># Vegan Muscle-Building Nutrition Plan
+
+## Daily Calorie &amp; Macro Target
+At 185cm and 95kg, aim for **2,800-3,200 calories/day** with:
+- **Protein: 150-180g** (1.6-1.9g per kg bodyweight)
+- **Carbs: 350-450g** (fuel for training)
+- **Fat: 70-90g** (hormone health)
+
+## Protein Sources (Essential)
+- **Legumes**: lentils, chickpeas, black beans
+- **Tofu &amp; tempeh**: complete proteins, very versatile
+- **Seitan**: highest protein per serving (~25g/100g)
+- **Nuts &amp; seeds**: almonds, pumpkin seeds, hemp seeds
+- **Whole grains**: quinoa, oats, brown rice
+- **Vegan protein powder**: pea, hemp, or blended varieties
+
+## Sample Daily Eating Pattern
+- **Breakfast**: Oatmeal + hemp seeds + banana + almond butter
+- **Snack**: Hummus + vegetables + whole grain crackers
+- **Lunch**: Lentil/chickpea curry with brown rice
+- **Pre-workout**: Banana + peanut butter
+- **Dinner**: Tofu stir-fry + quinoa + broccoli
+- **Evening**: Vegan yogurt or protein shake
+
+## Key Supplements to Consider
+- **Vitamin B12** (critical for vegans)
+- **Vitamin D** (especially in winter)
+- **Creatine monohydrate** (vegan-friendly, proven for strength)
+- **Omega-3s** (algae-based)
+
+## Training Synergy
+Pair this nutrition with progressive strength training (3-4x/week) for optimal muscle growth.</pre></td>
+  <td class="score">5</td>
+  <td>The output demonstrates strong nutritional knowledge and covers most content areas well (protein sources, macro ranges, supplements). However, it fails two of three mandatory requirements by providing only a general eating pattern rather than a detailed meal plan with specific portions, exact quantities, and precise timing. While the framework is solid, an athlete cannot execute this plan without knowing exact amounts (e.g., how much oatmeal? which banana size? how much almond butter?). The caloric and macro targets are appropriate and well-reasoned, but lack the actionable specificity required to reliably hit those targets.</td>
+</tr>
+<tr>
+  <td>Moderate athlete with multiple dietary restrictions</td>
+  <td><pre>{
+  &quot;height&quot;: 165,
+  &quot;weight&quot;: 72,
+  &quot;goal&quot;: &quot;improve overall fitness and body composition&quot;,
+  &quot;restrictions&quot;: &quot;gluten-free, dairy-free&quot;
+}</pre></td>
+  <td><pre># Personalized Nutrition Plan
+
+## Quick Assessment
+- **BMI:** ~26.4 (slightly overweight)
+- **Goal:** Body composition improvement + fitness
+
+## Recommended Eating Framework
+
+### Protein (Priority)
+- **Target:** 110-130g daily (1.5-1.8g per kg)
+- Options: chicken, fish, eggs, beef, legumes, tofu, nuts, seeds
+
+### Carbohydrates
+- **Focus on:** rice, potatoes, oats, quinoa, sweet potatoes, fruits
+- Timing: around workouts for energy
+- Avoid: wheat-based products (already restricted)
+
+### Healthy Fats
+- Olive oil, avocado, coconut oil, fatty fish, nuts, seeds
+
+### Vegetables &amp; Fiber
+- Aim for variety and volume—fills you up, supports digestion
+
+## Sample Daily Structure
+- **Breakfast:** Eggs + rice + vegetables
+- **Lunch:** Grilled chicken + sweet potato + greens
+- **Snacks:** Fruit, nuts, or dairy-free protein options
+- **Dinner:** Fish or legumes + rice + vegetables
+
+## Key Principles
+✓ Caloric deficit (10-20%) for fat loss  
+✓ Prioritize protein to preserve muscle  
+✓ Whole foods over processed  
+✓ Hydration (2-3L water daily)  
+✓ Consider micronutrient gaps (B12, iron, calcium replacements)
+
+**Would a more detailed meal plan or specific macros be helpful?**</pre></td>
+  <td class="score">3</td>
+  <td>While the output demonstrates good nutritional knowledge and correctly respects the dietary restrictions, it fails to meet three of the four mandatory requirements. Most critically, it provides only a sample framework rather than an actual meal plan with specific foods, portions, and meal timing. There is no daily caloric total stated (essential for someone aiming to improve body composition), and macronutrient breakdowns are incomplete. The plan reads more like educational guidance than a personalized nutrition plan. The ending question (&#x27;Would a more detailed meal plan...?&#x27;) acknowledges this gap but doesn&#x27;t fulfill it.</td>
+</tr>
+</table>
+</body></html>
