@@ -6,7 +6,7 @@ from prompt_evaluator import PromptEvaluator
 
 def run_prompt(prompt_inputs):
     prompt = f"""
-What should this person eat?
+Generate a one-day meal plan for an athlete that meets their dietary restrictions.
 
 - Height: {prompt_inputs["height"]}
 - Weight: {prompt_inputs["weight"]}
