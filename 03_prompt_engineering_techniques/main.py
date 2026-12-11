@@ -22,6 +22,38 @@ Guidelines:
 4. Use only foods that fit restrictions
 5. List all portion sizes in grams
 6. Keep budget-friendly if mentioned
+
+Here is an example input with an ideal output:
+
+<sample_input>
+- Height: 170
+- Weight: 70
+- Goal: Lose fat, keep muscle
+- Dietary restrictions: Vegetarian
+</sample_input>
+
+<ideal_output>
+Daily total: 2,200 kcal | Protein 130 g | Carbs 260 g | Fat 70 g
+
+07:00 Breakfast
+- Rolled oats 80 g, soy milk 250 g, banana 120 g, peanut butter 20 g
+
+10:30 Snack
+- Greek yogurt 200 g, almonds 20 g
+
+13:00 Lunch
+- Cooked lentils 250 g, cooked brown rice 180 g, spinach 80 g, olive oil 10 g
+
+16:30 Pre-workout
+- Apple 150 g, boiled eggs 100 g
+
+20:00 Dinner
+- Tofu 200 g, cooked quinoa 150 g, broccoli 200 g, olive oil 10 g
+</ideal_output>
+
+This example is ideal because it gives the calorie total and macros, exact foods
+with portions in grams, a time for every meal, and only foods that fit the
+vegetarian restriction.
 """
 
     messages = []
