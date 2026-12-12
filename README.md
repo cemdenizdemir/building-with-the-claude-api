@@ -9,6 +9,7 @@ claude_chat/                      shared course helpers: add_user_message, add_a
 01_accessing_claude_with_the_api/ one folder per course section, numbered in course order
 02_prompt_evaluation/
 03_prompt_engineering_techniques/
+04_tool_use/
 ```
 
 Lessons stay simple and close to the course code. Helpers used by more than one lesson go in
