@@ -6,7 +6,19 @@ Project: a reminder system. Claude needs three tools (built one at a time in the
 3. set a reminder
 """
 
+from datetime import datetime
+
 from claude_chat import add_user_message, chat
+
+
+def get_current_datetime(date_format="%Y-%m-%d %H:%M:%S"):
+    if not date_format:
+        raise ValueError("date_format cannot be empty")
+    return datetime.now().strftime(date_format)
+
+
+print(get_current_datetime())
+print(get_current_datetime("%H:%M"))
 
 messages = []
 add_user_message(messages, "What's the weather in San Francisco, California?")
