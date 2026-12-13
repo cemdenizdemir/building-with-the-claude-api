@@ -65,3 +65,33 @@ for block in response.content:
 
 # Claude stores no history, so keep the whole content list (text and tool_use blocks)
 messages.append({"role": "assistant", "content": response.content})
+
+# Sending tool results: find the tool_use block by its type, not its position
+tool_use = next(block for block in response.content if block.type == "tool_use")
+
+# tool_use.input is a dict of arguments, so unpack it into keyword arguments
+result = get_current_datetime(**tool_use.input)
+
+# The result goes back in a user message; tool_use_id must match the tool_use block's id
+messages.append(
+    {
+        "role": "user",
+        "content": [
+            {
+                "type": "tool_result",
+                "tool_use_id": tool_use.id,
+                "content": result,
+                "is_error": False,
+            }
+        ],
+    }
+)
+
+# Keep passing the schema, Claude needs it to read the tool blocks in the history
+response = client.messages.create(
+    model=model,
+    max_tokens=1000,
+    messages=messages,
+    tools=[get_current_datetime_schema],
+)
+print(response.content[0].text)
