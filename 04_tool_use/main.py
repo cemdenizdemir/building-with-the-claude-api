@@ -95,3 +95,21 @@ response = client.messages.create(
     tools=[get_current_datetime_schema],
 )
 print(response.content[0].text)
+
+
+# Multi-turn conversations with tools: a question like "What day is 103 days from today?"
+# needs several tool calls in a row, so the app keeps looping until Claude stops asking for tools.
+#
+# def run_conversation(messages):
+#     while True:
+#         response = chat(messages, tools=[...], return_message=True)
+#         add_assistant_message(messages, response)
+#
+#         if response.stop_reason != "tool_use":
+#             break
+#
+#         # run every requested tool, then send the results back as a user message
+#         tool_results = run_tools(response)
+#         add_user_message(messages, tool_results)
+#
+#     return messages
