@@ -6,10 +6,18 @@ Project: a reminder system. Claude needs three tools (built one at a time in the
 3. set a reminder
 """
 
+import json
 from datetime import datetime
 
 from anthropic.types import ToolParam
-from claude_chat import add_user_message, chat, client, model
+from claude_chat import (
+    add_assistant_message,
+    add_user_message,
+    chat,
+    client,
+    model,
+    text_from_message,
+)
 
 
 def get_current_datetime(date_format="%Y-%m-%d %H:%M:%S"):
@@ -97,19 +105,55 @@ response = client.messages.create(
 print(response.content[0].text)
 
 
-# Multi-turn conversations with tools: a question like "What day is 103 days from today?"
-# needs several tool calls in a row, so the app keeps looping until Claude stops asking for tools.
-#
-# def run_conversation(messages):
-#     while True:
-#         response = chat(messages, tools=[...], return_message=True)
-#         add_assistant_message(messages, response)
-#
-#         if response.stop_reason != "tool_use":
-#             break
-#
-#         # run every requested tool, then send the results back as a user message
-#         tool_results = run_tools(response)
-#         add_user_message(messages, tool_results)
-#
-#     return messages
+# Implementing multiple turns: run every tool Claude asks for, loop until it stops asking
+def run_tool(tool_name, tool_input):
+    # Route the tool name to its function. New tools get an elif here, the loop stays the same
+    if tool_name == "get_current_datetime":
+        return get_current_datetime(**tool_input)
+
+
+def run_tools(message):
+    tool_requests = [block for block in message.content if block.type == "tool_use"]
+    tool_result_blocks = []
+
+    for tool_request in tool_requests:
+        try:
+            tool_output = run_tool(tool_request.name, tool_request.input)
+            tool_result_block = {
+                "type": "tool_result",
+                "tool_use_id": tool_request.id,
+                "content": json.dumps(tool_output),
+                "is_error": False,
+            }
+        except Exception as e:
+            # Every request needs a result, so report the error back to Claude
+            tool_result_block = {
+                "type": "tool_result",
+                "tool_use_id": tool_request.id,
+                "content": f"Error: {e}",
+                "is_error": True,
+            }
+
+        tool_result_blocks.append(tool_result_block)
+
+    return tool_result_blocks
+
+
+def run_conversation(messages):
+    while True:
+        response = chat(messages, tools=[get_current_datetime_schema], return_message=True)
+        add_assistant_message(messages, response)
+        print(text_from_message(response))
+
+        if response.stop_reason != "tool_use":
+            break
+
+        tool_results = run_tools(response)
+        add_user_message(messages, tool_results)
+
+    return messages
+
+
+messages = []
+add_user_message(messages, "What is the exact time, formatted as HH:MM:SS?")
+run_conversation(messages)
