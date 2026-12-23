@@ -250,3 +250,46 @@ def run_conversation(messages):
 messages = []
 add_user_message(messages, "Set a reminder for my doctors appointment. Its 177 days after Jan 1st, 2050.")
 run_conversation(messages)
+
+
+# Fine grained tool calling: stream the tool arguments as Claude generates them.
+# By default the API buffers chunks until a complete top-level key is valid against the schema,
+# so users see pauses and then bursts. Turning on fine grained streaming sends chunks right away,
+# but the JSON can be invalid, so the code has to handle that.
+save_article_schema = ToolParam(
+    {
+        "name": "save_article",
+        "description": "Saves a scholarly journal article",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "abstract": {"type": "string", "description": "Abstract of the article"},
+                "meta": {
+                    "type": "object",
+                    "properties": {
+                        "word_count": {"type": "integer", "description": "Word count of the article"},
+                    },
+                },
+            },
+            "required": ["abstract", "meta"],
+        },
+    }
+)
+
+# One flag on the tool schema turns it on
+fine_grained_save_article_schema = {**save_article_schema, "eager_input_streaming": True}
+
+
+def stream_tool_arguments(messages, tools):
+    current_args = None
+    with client.messages.stream(model=model, max_tokens=1000, messages=messages, tools=tools) as stream:
+        try:
+            for chunk in stream:
+                if chunk.type == "input_json":
+                    print(chunk.partial_json)  # just the new piece of JSON
+                    current_args = chunk.snapshot  # all the arguments so far, parsed into a dict
+        except ValueError as error:
+            # Invalid JSON means the arguments are incomplete, so do not run the tool with them
+            print(f"Invalid tool arguments: {error}")
+            return None
+    return current_args
